@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black & White Institute - Gujarat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ccc;
+        }
+
+        .btn {
+            background-color: #fff;
+            color: #000;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .hero .btn {
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: #fff;
+            padding: 3rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #f5f5f5;
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #000;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            padding: 2rem;
+            border-left: 4px solid #000;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h4 {
+            color: #000;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Courses Section */
+        .courses {
+            background-color: #fff;
+            padding: 4rem 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background-color: #f5f5f5;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: 2px solid #f5f5f5;
+        }
+
+        .course-card:hover {
+            border: 2px solid #000;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .course-card h5 {
+            color: #000;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-card a {
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid #000;
+            transition: all 0.3s;
+        }
+
+        .course-card a:hover {
+            color: #fff;
+            background-color: #000;
+            padding: 0.5rem 1rem;
+            border-bottom: none;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 4rem 0;
+        }
+
+        .testimonials .section-title {
+            color: #fff;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 5px;
+            border-left: 4px solid #fff;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-card h5 {
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .testimonial-card .role {
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        /* Mentor Section */
+        .mentors {
+            background-color: #f5f5f5;
+            padding: 4rem 0;
+        }
+
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .mentor-card {
+            background-color: #fff;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .mentor-card h5 {
+            color: #000;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .mentor-card .company {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mentor-card .expertise {
+            color: #999;
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background-color: #fff;
+            padding: 4rem 0;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+        }
+
+        .achievement-card h3 {
+            color: #000;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card p {
+            color: #666;
+        }
+
+        /* Locations Section */
+        .locations {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 4rem 0;
+        }
+
+        .locations .section-title {
+            color: #fff;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-card {
+            background-color: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .location-card h5 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .location-card p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: #000;
+            color: #fff;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta .btn {
+            background-color: #fff;
+            color: #000;
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo"> Black & White</div>
+            <ul>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#mentors">Mentors</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><button class="btn">Enroll Now</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Master Industry-Ready Skills in Black & White</h1>
+            <p>Premium Education in IT, Design, AI, and Business at Affordable Fees</p>
+            <button class="btn">Start Your Journey</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container" style="width: 100%; display: contents;">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Years of Excellence</p>
+            </div>
+            <div class="stat-item">
+                <h3>25,000+</h3>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-item">
+                <h3>1,200+</h3>
+                <p>Hiring Partners</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p>Placement Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Black & White Institute?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>IIT-Level Education</h4>
+                    <p>Learn from industry experts with curriculum designed by professionals from top tech companies and IITs.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>100% Practical Training</h4>
+                    <p>Hands-on learning from day one. Work on real-world projects guided by experienced industry mentors.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Government Recognized</h4>
+                    <p>Certifications approved by NSDC and Skill India, recognized by top employers nationwide.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Affordable Education</h4>
+                    <p>Quality training at fair prices with flexible payment options and no hidden charges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Our In-Demand Courses</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h5>🖥️ Full Stack Development</h5>
+                    <p>Learn front-end and back-end technologies to build complete web applications.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="course-card">
+                    <h5>🤖 AI & Machine Learning</h5>
+                    <p>Master AI, ML, and data science to solve real-world problems with data.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="course-card">
+                    <h5>🎨 UI/UX Design</h5>
+                    <p>Create beautiful and user-friendly digital experiences with modern design tools.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="course-card">
+                    <h5>📱 Mobile App Development</h5>
+                    <p>Build iOS and Android applications using latest frameworks and technologies.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="course-card">
+                    <h5>🎬 Animation & VFX</h5>
+                    <p>Create stunning animations and visual effects for films, games, and media.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                <div class="course-card">
+                    <h5>📊 Digital Marketing</h5>
+                    <p>Master SEO, social media, and online advertising for modern marketing success.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentors Section -->
+    <section class="mentors" id="mentors">
+        <div class="container">
+            <h2 class="section-title">Learn From Industry Experts</h2>
+            <div class="mentors-grid">
+                <div class="mentor-card">
+                    <h5>Rajesh Kumar</h5>
+                    <div class="company">Senior Engineer @ Google</div>
+                    <div class="expertise">Full Stack Development</div>
+                </div>
+                <div class="mentor-card">
+                    <h5>Priya Sharma</h5>
+                    <div class="company">Design Lead @ Amazon</div>
+                    <div class="expertise">UI/UX & Product Design</div>
+                </div>
+                <div class="mentor-card">
+                    <h5>Amit Patel</h5>
+                    <div class="company">ML Engineer @ Microsoft</div>
+                    <div class="expertise">AI & Machine Learning</div>
+                </div>
+                <div class="mentor-card">
+                    <h5>Deepak Singh</h5>
+                    <div class="company">Motion Artist @ Sony</div>
+                    <div class="expertise">Animation & VFX</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories From Our Students</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"Black & White Institute transformed my career. I went from zero knowledge to landing a job at a top tech company in just 6 months. The hands-on training was exactly what I needed."</p>
+                    <h5>Vikas Mehta</h5>
+                    <div class="role">Full Stack Developer @ TechCorp</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The UI/UX course was comprehensive and industry-focused. The mentors guided me through every step, and now I work as a designer at a creative agency."</p>
+                    <h5>Nisha Gupta</h5>
+                    <div class="role">UX Designer @ Creative Studio</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"What impressed me most was the practical approach. We didn't just learn theory; we built real projects that I could showcase in my portfolio."</p>
+                    <h5>Arjun Verma</h5>
+                    <div class="role">AI/ML Engineer @ DataTech</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h3>🏆</h3>
+                    <h3>Best IT Institute</h3>
+                    <p>Gujarat Chamber of Commerce Award 2025</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>📈</h3>
+                    <h3>Highest Placement</h3>
+                    <p>South Gujarat Excellence Award</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>⭐</h3>
+                    <h3>ISO Certified</h3>
+                    <p>Quality Education Standards</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>👥</h3>
+                    <h3>NSDC Recognized</h3>
+                    <p>Government Approved Training</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations" id="locations">
+        <div class="container">
+            <h2 class="section-title">Our Centres in Gujarat</h2>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <h5>📍 Ahmedabad Main Centre</h5>
+                    <p>123, Business Park Road<br>Ahmedabad, Gujarat 380001<br>Ph: +91 79847 11520</p>
+                </div>
+                <div class="location-card">
+                    <h5>📍 Surat Centre</h5>
+                    <p>456, Diamond District<br>Surat, Gujarat 395008<br>Ph: +91 79847 11521</p>
+                </div>
+                <div class="location-card">
+                    <h5>📍 Vadodara Centre</h5>
+                    <p>789, Tech Valley<br>Vadodara, Gujarat 390001<br>Ph: +91 79847 11522</p>
+                </div>
+                <div class="location-card">
+                    <h5>📍 Rajkot Centre</h5>
+                    <p>321, Innovation Hub<br>Rajkot, Gujarat 360001<br>Ph: +91 79847 11523</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Career?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #ddd;">Join thousands of successful students who have built amazing careers with Black & White Institute</p>
+            <button class="btn">Enroll Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Institute</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Courses</h4>
+                    <ul>
+                        <li><a href="#">Full Stack Development</a></li>
+                        <li><a href="#">AI & Machine Learning</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Student Support</h4>
+                    <ul>
+                        <li><a href="#">Placement Portal</a></li>
+                        <li><a href="#">Student Login</a></li>
+                        <li><a href="#">Grievance Form</a></li>
+                        <li><a href="#">Certificate Verification</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+917878444333">+91 7878 444 333</a></li>
+                        <li><a href="mailto:info@bwi.edu.in">info@bwi.edu.in</a></li>
+                        <li><a href="#">Location Map</a></li>
+                        <li><a href="#">Franchise Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Black & White Institute, Gujarat. All rights reserved. | <a href="#" style="color: #ccc;">Privacy Policy</a> | <a href="#" style="color: #ccc;">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
